@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.1](https://github.com/Yornik/adf-converter/compare/v0.7.0...v0.7.1) (2026-12-08)
+
+
+### Dependencies
+
+* update rust crate jsonschema to v0.61.2 ([#45](https://github.com/Yornik/adf-converter/issues/45)) ([31b30e8](https://github.com/Yornik/adf-converter/commit/31b30e8f1c3321e61213a5f6a669732584230ce7))
+* update rust crates (non-breaking) to v4.6.9 ([#51](https://github.com/Yornik/adf-converter/issues/51)) ([30455b4](https://github.com/Yornik/adf-converter/commit/30455b4f0152f9d1f7eed3b990ed8d06585ddaba))
+
 ## [0.7.0](https://github.com/Yornik/adf-converter/compare/v0.6.0...v0.7.0) (2026-11-09)
 
 
