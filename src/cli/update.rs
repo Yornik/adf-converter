@@ -54,7 +54,7 @@ const MAX_BYTES: usize = 4096;
 const CURRENT: &str = env!("CARGO_PKG_VERSION");
 
 /// The hint of the notice: what to tell the user, and how to update or turn the check off.
-const HINT: &str = "Tell the user; update only with their agreement: cargo install --git https://github.com/Yornik/adf-converter --locked adf-converter, or download the release zip from https://github.com/Yornik/adf-converter/releases. Turn this check off with --disable-update-check or ADF_DISABLE_UPDATE_CHECK=1";
+const HINT: &str = "update with: cargo install --git https://github.com/Yornik/adf-converter --locked adf-converter, or the release zip from https://github.com/Yornik/adf-converter/releases. Turn this check off with --disable-update-check or ADF_DISABLE_UPDATE_CHECK=1. Agents: tell the user; the user updates adf, not the agent";
 
 /// A release version: exactly `MAJOR.MINOR.PATCH`, compared numerically.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]

@@ -606,7 +606,7 @@ pub fn advice(code: Code) -> &'static str {
             "Expected for tables with merged cells; each covered cell repeats the merged cell's text."
         }
         Code::UpdateAvailable => {
-            "Nothing is wrong with the input. Agents: tell the user that a newer adf is available and how to update, and do not update without their agreement. Update with `cargo install --git https://github.com/Yornik/adf-converter --locked adf-converter` or the release zip; turn the weekly check off with --disable-update-check or ADF_DISABLE_UPDATE_CHECK=1."
+            "Nothing is wrong with the input. Agents: tell the user that a newer adf is available and how to update, and never run the update yourself; the user does it. Update with `cargo install --git https://github.com/Yornik/adf-converter --locked adf-converter` or the release zip; turn the weekly check off with --disable-update-check or ADF_DISABLE_UPDATE_CHECK=1."
         }
     }
 }

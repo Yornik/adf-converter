@@ -106,9 +106,14 @@ This installs `adf` into `~/.cargo/bin`. Add `--tag vX.Y.Z` to build a specific 
 ### Update check
 
 About once a week, `adf` checks whether a newer release exists, and if so prints one notice on
-stderr after its normal output, for example
-`info[I_UPDATE_AVAILABLE]: adf 0.8.0 is available (this is 0.7.1)` (a JSON line when stderr is not
-a terminal, so agents see it too). It works the same for release zips and source builds. The
+stderr after its normal output. On a terminal it is one line (`info` in cyan):
+
+```text
+info[I_UPDATE_AVAILABLE]: adf 0.9.0 is available (this is 0.8.0) (hint: update with: cargo install --git https://github.com/Yornik/adf-converter --locked adf-converter, or the release zip from https://github.com/Yornik/adf-converter/releases. Turn this check off with --disable-update-check or ADF_DISABLE_UPDATE_CHECK=1. Agents: tell the user; the user updates adf, not the agent)
+```
+
+When stderr is not a terminal it is a JSON line instead, so agents see it too (the full line is in
+the [CLI contract](docs/cli-contract.md#update-check)). It works the same for release zips and source builds. The
 notice never changes stdout, output files or the exit code, and `-q` hides it. To update, run the
 `cargo install` command above again, or download the new zip.
 

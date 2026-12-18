@@ -97,7 +97,7 @@ stderr after the command's output, never change the exit code, and `--strict` ig
 
 | Code | Meaning | Fix |
 |---|---|---|
-| `I_UPDATE_AVAILABLE` | A newer `adf` release exists: `adf 0.8.0 is available (this is 0.7.1)`. The command itself worked normally. `adf` checks GitHub at most once a week (cached), and is silent when the check fails. | Finish the task, then tell the user that a newer `adf` is available and give the update command from the hint (`cargo install --git https://github.com/Yornik/adf-converter --locked adf-converter`, or the release zip). Don't update without the user's agreement. To stop the check (it sends the user's IP address to GitHub weekly), the user can pass `--disable-update-check` or set `ADF_DISABLE_UPDATE_CHECK=1`; it is off when `CI` is set. |
+| `I_UPDATE_AVAILABLE` | A newer `adf` release exists: `adf 0.8.0 is available (this is 0.7.1)`. The command itself worked normally. `adf` checks GitHub at most once a week (cached), and is silent when the check fails. | Finish the task, then tell the user that a newer `adf` is available and give the update command from the hint (`cargo install --git https://github.com/Yornik/adf-converter --locked adf-converter`, or the release zip). Never run the update yourself, not even when the user agrees: the user does it. To stop the check (it sends the user's IP address to GitHub weekly), the user can pass `--disable-update-check` or set `ADF_DISABLE_UPDATE_CHECK=1`; it is off when `CI` is set. |
 
 ## HTTP errors after posting
 

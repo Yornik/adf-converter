@@ -419,7 +419,7 @@ the exit code (see [Diagnostics](#diagnostics)).
 
 | Code | Meaning |
 |---|---|
-| <a id="i_update_available"></a>`I_UPDATE_AVAILABLE` | A newer `adf` release is available: `adf 0.8.0 is available (this is 0.7.1)`. No location; the hint gives the update command and the off switches. Printed at most once per run, by the [update check](#update-check). Agents: tell the user, and do not update without their agreement. |
+| <a id="i_update_available"></a>`I_UPDATE_AVAILABLE` | A newer `adf` release is available: `adf 0.8.0 is available (this is 0.7.1)`. No location; the hint gives the update command and the off switches. Printed at most once per run, by the [update check](#update-check). Agents: tell the user, and never run the update themselves; the user does it. |
 
 ## Environment variables
 
@@ -473,6 +473,17 @@ compares the build's own version (`Cargo.toml`) with the newest release.
   `adf` prints one [`I_UPDATE_AVAILABLE`](#i_update_available) notice to stderr after the
   command's output, in the selected diagnostic format (a JSON line when stderr is not a terminal).
   stdout, output files and exit codes are never affected; `-q` hides the notice.
+  On a terminal it is one line (`info` in cyan unless `--no-color` or `NO_COLOR` is set):
+
+  ```text
+  info[I_UPDATE_AVAILABLE]: adf 0.9.0 is available (this is 0.8.0) (hint: update with: cargo install --git https://github.com/Yornik/adf-converter --locked adf-converter, or the release zip from https://github.com/Yornik/adf-converter/releases. Turn this check off with --disable-update-check or ADF_DISABLE_UPDATE_CHECK=1. Agents: tell the user; the user updates adf, not the agent)
+  ```
+
+  When stderr is not a terminal (an agent, a pipe, a log file), it is one JSON line:
+
+  ```json
+  {"schema_version":1,"severity":"info","code":"I_UPDATE_AVAILABLE","message":"adf 0.9.0 is available (this is 0.8.0)","hint":"update with: cargo install --git https://github.com/Yornik/adf-converter --locked adf-converter, or the release zip from https://github.com/Yornik/adf-converter/releases. Turn this check off with --disable-update-check or ADF_DISABLE_UPDATE_CHECK=1. Agents: tell the user; the user updates adf, not the agent","docs":"https://github.com/Yornik/adf-converter/blob/main/docs/cli-contract.md#i_update_available"}
+  ```
 - **Timing of releases.** release-please updates the manifest on `main` when a release PR is
   merged, a few minutes before the release zips are published, so the notice can appear a few
   minutes before the zip of that release can be downloaded.
