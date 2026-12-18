@@ -4,9 +4,10 @@ Rust CLI `adf` that converts Markdown to Atlassian Document Format (ADF) JSON fo
 Confluence, and ADF back to Markdown. Pure converter: no network I/O, no credentials. Independent
 project, not affiliated with Atlassian.
 
-Stack: Rust 1.99 (pinned in `rust-toolchain.toml`), edition 2024, pulldown-cmark 0.13 (+ linkify
-for bare URLs), serde/serde_json (`preserve_order`), clap 4 (+ clap_complete), jsonschema `=0.59`
-with no default features, and the vendored ADF JSON schema `@atlaskit/adf-schema` 57.7.18.
+Stack: Rust (the version pinned in `rust-toolchain.toml`), edition 2024, pulldown-cmark 0.13
+(+ linkify for bare URLs), serde/serde_json (`preserve_order`), clap 4 (+ clap_complete),
+jsonschema (an exact `=` pin, see `Cargo.toml`) with no default features, and the vendored ADF
+JSON schema `@atlaskit/adf-schema` 57.7.18.
 
 ## Commands
 

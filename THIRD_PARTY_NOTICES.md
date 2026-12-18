@@ -19,7 +19,7 @@ does not endorse or support this project.
 
 ## Rust crates
 
-The `adf` binary is built from the following 89 crates: the normal (non-development)
+The `adf` binary is built from the following 87 crates: the normal (non-development)
 dependency tree in `Cargo.lock` for the six release targets. Development-only dependencies (test
 frameworks) and build-script helpers are not part of the binary and are not listed.
 
@@ -28,56 +28,51 @@ or under MIT No Attribution or Zlib where that is what the crate offers.
 
 | Crate | Version | Licence (SPDX) | Copyright |
 |---|---|---|---|
-| ahash | 0.8.12 | MIT OR Apache-2.0 | Copyright (c) 2018 Tom Kaitchuck |
+| ahash | 0.8.17 | MIT OR Apache-2.0 | Copyright (c) 2018 Tom Kaitchuck |
 | aho-corasick | 1.1.5 | Unlicense OR MIT | Copyright (c) 2015 Andrew Gallant |
-| allocator-api2 | 0.2.21 | MIT OR Apache-2.0 | Authors: Zakarum |
-| anstream | 1.0.0 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
-| anstyle | 1.0.14 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
-| anstyle-parse | 1.0.0 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
-| anstyle-query | 1.1.5 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
-| anstyle-wincon (Windows only) | 3.0.11 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
+| allocator-api2 | 0.2.22 | MIT OR Apache-2.0 | Authors: Zakarum |
+| anstream | 1.0.1 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
+| anstyle | 1.0.15 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
+| anstyle-parse | 1.0.1 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
+| anstyle-query | 1.1.6 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
+| anstyle-wincon (Windows only) | 3.0.12 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
 | bit-set | 0.8.0 | Apache-2.0 OR MIT | Copyright (c) 2023 The Rust Project Developers |
 | bit-vec | 0.8.0 | Apache-2.0 OR MIT | Copyright (c) 2023 The Rust Project Developers |
 | bitflags | 2.13.2 | MIT OR Apache-2.0 | Copyright (c) 2014 The Rust Project Developers |
 | borrow-or-share | 0.2.4 | MIT-0 | Copyright 2024 Scallop Ye |
 | bytecount | 0.6.9 | Apache-2.0 OR MIT | Copyright (c) 2017 The bytecount Developers |
 | cfg-if | 1.0.5 | MIT OR Apache-2.0 | Copyright (c) 2014 Alex Crichton |
-| clap | 4.6.7 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
-| clap_builder | 4.6.7 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
-| clap_complete | 4.6.11 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
-| clap_derive | 4.6.7 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
-| clap_lex | 1.1.1 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
-| colorchoice | 1.0.5 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
+| clap | 4.6.10 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
+| clap_builder | 4.6.10 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
+| clap_complete | 4.6.12 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
+| clap_derive | 4.6.9 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
+| clap_lex | 1.1.2 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
+| colorchoice | 1.0.6 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
 | data-encoding | 2.11.1 | MIT | Copyright (c) 2015-2020 Julien Cretin; Copyright (c) 2017-2020 Google Inc. |
-| email_address | 0.2.9 | MIT | Copyright (c) 2019 Simon Johnston |
+| email_address | 0.2.10 | MIT OR Apache-2.0 | Copyright 2025 Simon Johnston |
 | equivalent | 1.0.3 | Apache-2.0 OR MIT | Copyright (c) 2016--2023 the equivalent authors |
-| errno (macOS, Linux only) | 0.3.14 | MIT OR Apache-2.0 | Copyright (c) 2014 Chris Wong |
-| fancy-regex | 0.19.2 | MIT | Copyright 2015 The Fancy Regex Authors. |
+| errno (macOS, Linux only) | 0.3.15 | MIT OR Apache-2.0 | Copyright (c) 2014 Chris Wong |
+| fancy-regex | 0.21.0 | MIT | Copyright 2015 The Fancy Regex Authors. |
 | fluent-uri | 0.4.1 | MIT | Copyright (c) 2024 Scallop Ye |
 | foldhash | 0.2.0 | Zlib | Copyright (c) 2024 Orson Peters |
-| fraction | 0.17.0 | MIT OR Apache-2.0 | Copyright (c) 2014 The Rust Project Developers |
-| getrandom | 0.3.4 | MIT OR Apache-2.0 | Copyright (c) 2018-2025 The rust-random Project Developers; Copyright (c) 2014 The Rust Project Developers |
-| hashbrown | 0.17.1 | MIT OR Apache-2.0 | Copyright (c) 2016 Amanieu d'Antras |
+| getrandom | 0.4.4 | MIT OR Apache-2.0 | Copyright (c) 2018-2025 The rust-random Project Developers; Copyright (c) 2014 The Rust Project Developers |
+| hashbrown | 0.17.2 | MIT OR Apache-2.0 | Copyright (c) 2016 Amanieu d'Antras |
 | heck | 0.5.0 | MIT OR Apache-2.0 | Copyright (c) 2015 The Rust Project Developers |
-| indexmap | 2.14.2 | Apache-2.0 OR MIT | Copyright (c) 2016--2017 the indexmap authors |
+| indexmap | 2.15.0 | Apache-2.0 OR MIT | Copyright (c) 2016--2017 the indexmap authors |
 | is_terminal_polyfill | 1.70.2 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
-| itoa | 1.0.18 | MIT OR Apache-2.0 | Authors: David Tolnay |
-| jsonschema | 0.59.0 | MIT | Copyright (c) 2020-2026 Dmitry Dygalo |
-| jsonschema-regex | 0.59.0 | MIT | Authors: Dmitry Dygalo |
-| jsonschema-value | 0.59.0 | MIT | Authors: Dmitry Dygalo |
+| itoa | 1.0.19 | MIT OR Apache-2.0 | Authors: David Tolnay |
+| jsonschema | 0.66.1 | MIT | Copyright (c) 2020-2026 Dmitry Dygalo |
+| jsonschema-graph | 0.66.1 | MIT | Authors: Dmitry Dygalo |
+| jsonschema-regex | 0.66.1 | MIT | Authors: Dmitry Dygalo |
+| jsonschema-value | 0.66.1 | MIT | Authors: Dmitry Dygalo |
 | libc (macOS, Linux only) | 0.2.191 | MIT OR Apache-2.0 | Copyright (c) The Rust Project Developers |
-| linkify | 0.11.0 | MIT OR Apache-2.0 | Copyright (c) 2017 Robin Stocker |
+| linkify | 0.12.0 | MIT OR Apache-2.0 | Copyright (c) 2017 Robin Stocker |
 | linux-raw-sys (Linux only) | 0.12.1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | Authors: Dan Gohman |
 | lock_api | 0.4.14 | MIT OR Apache-2.0 | Copyright (c) 2016 The Rust Project Developers |
-| memchr | 2.8.3 | Unlicense OR MIT | Copyright (c) 2015 Andrew Gallant |
+| memchr | 2.8.4 | Unlicense OR MIT | Copyright (c) 2015 Andrew Gallant |
 | micromap | 0.3.0 | MIT | Copyright (c) 2023-2026 Yegor Bugayenko |
-| num | 0.4.3 | MIT OR Apache-2.0 | Copyright (c) 2014 The Rust Project Developers |
 | num-bigint | 0.4.8 | MIT OR Apache-2.0 | Copyright (c) 2014 The Rust Project Developers |
-| num-cmp | 0.1.0 | MIT OR Apache-2.0 | Copyright (c) 2017, Kang Seonghoon. |
-| num-complex | 0.4.6 | MIT OR Apache-2.0 | Copyright (c) 2014 The Rust Project Developers |
 | num-integer | 0.1.47 | MIT OR Apache-2.0 | Copyright (c) 2014 The Rust Project Developers |
-| num-iter | 0.1.46 | MIT OR Apache-2.0 | Copyright (c) 2014 The Rust Project Developers |
-| num-rational | 0.4.2 | MIT OR Apache-2.0 | Copyright (c) 2014 The Rust Project Developers |
 | num-traits | 0.2.19 | MIT OR Apache-2.0 | Copyright (c) 2014 The Rust Project Developers |
 | once_cell | 1.21.4 | MIT OR Apache-2.0 | Authors: Aleksey Kladov |
 | once_cell_polyfill (Windows only) | 1.70.2 | MIT OR Apache-2.0 | Copyright (c) Individual contributors |
@@ -86,26 +81,27 @@ or under MIT No Attribution or Zlib where that is what the crate offers.
 | parking_lot_core | 0.9.12 | MIT OR Apache-2.0 | Copyright (c) 2016 The Rust Project Developers |
 | percent-encoding | 2.3.2 | MIT OR Apache-2.0 | Copyright (c) 2013-2025 The rust-url developers |
 | proc-macro2 | 1.0.107 | MIT OR Apache-2.0 | Authors: David Tolnay, Alex Crichton |
-| pulldown-cmark | 0.13.4 | MIT | Copyright 2015 Google Inc. All rights reserved. |
+| pulldown-cmark | 0.13.6 | MIT | Copyright 2015 Google Inc. All rights reserved. |
 | quote | 1.0.47 | MIT OR Apache-2.0 | Authors: David Tolnay |
+| rand_core | 0.10.1 | MIT OR Apache-2.0 | Copyright (c) 2018-2026 The Rand Project Developers |
 | ref-cast | 1.0.27 | MIT OR Apache-2.0 | Authors: David Tolnay |
 | ref-cast-impl | 1.0.27 | MIT OR Apache-2.0 | Authors: David Tolnay |
-| referencing | 0.59.0 | MIT | Copyright (c) 2020-2026 Dmitry Dygalo |
-| regex | 1.13.1 | MIT OR Apache-2.0 | Copyright (c) 2014 The Rust Project Developers |
-| regex-automata | 0.4.18 | MIT OR Apache-2.0 | Copyright (c) 2014 The Rust Project Developers |
-| regex-syntax | 0.8.11 | MIT OR Apache-2.0 | Copyright (c) 2014 The Rust Project Developers |
-| rustix (macOS, Linux only) | 1.1.5 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | Authors: Dan Gohman, Jakub Konka |
+| referencing | 0.66.1 | MIT | Copyright (c) 2020-2026 Dmitry Dygalo |
+| regex | 1.13.2 | MIT OR Apache-2.0 | Copyright (c) 2014 The Rust Project Developers |
+| regex-automata | 0.4.19 | MIT OR Apache-2.0 | Copyright (c) 2014 The Rust Project Developers |
+| regex-syntax | 0.8.12 | MIT OR Apache-2.0 | Copyright (c) 2014 The Rust Project Developers |
+| rustix (macOS, Linux only) | 1.1.6 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | Authors: Dan Gohman, Jakub Konka |
 | scopeguard | 1.2.0 | MIT OR Apache-2.0 | Copyright (c) 2016-2019 Ulrik Sverdrup "bluss" and scopeguard developers |
-| serde | 1.0.229 | MIT OR Apache-2.0 | Authors: Erick Tryzelaar, David Tolnay |
-| serde_core | 1.0.229 | MIT OR Apache-2.0 | Authors: Erick Tryzelaar, David Tolnay |
-| serde_derive | 1.0.229 | MIT OR Apache-2.0 | Authors: Erick Tryzelaar, David Tolnay |
-| serde_json | 1.0.154 | MIT OR Apache-2.0 | The serde_json authors |
-| smallvec | 1.16.3 | MIT OR Apache-2.0 | Copyright (c) 2018 The Servo Project Developers |
+| serde | 1.0.230 | MIT OR Apache-2.0 | Authors: Erick Tryzelaar, David Tolnay |
+| serde_core | 1.0.230 | MIT OR Apache-2.0 | Authors: Erick Tryzelaar, David Tolnay |
+| serde_derive | 1.0.230 | MIT OR Apache-2.0 | Authors: Erick Tryzelaar, David Tolnay |
+| serde_json | 1.0.157 | MIT OR Apache-2.0 | The serde_json authors |
+| smallvec | 1.16.6 | MIT OR Apache-2.0 | Copyright (c) 2018 The Servo Project Developers |
 | strsim | 0.11.1 | MIT | Copyright (c) 2015 Danny Guo; Copyright (c) 2016 Titus Wormer <tituswormer@gmail.com>; Copyright (c) 2018 Akash Kurdekar |
 | strum | 0.28.0 | MIT | Copyright (c) 2019 Peter Glotfelty |
 | strum_macros | 0.28.0 | MIT | Copyright (c) 2019 Peter Glotfelty |
 | syn | 2.0.119 | MIT OR Apache-2.0 | Authors: David Tolnay |
-| syn | 3.0.9 | MIT OR Apache-2.0 | Authors: David Tolnay |
+| syn | 3.0.10 | MIT OR Apache-2.0 | Authors: David Tolnay |
 | terminal_size | 0.4.4 | MIT OR Apache-2.0 | Copyright (c) 2015 The terminal-size Developers |
 | unicase | 2.10.0 | MIT OR Apache-2.0 | Copyright (c) 2014-2026 Sean McArthur |
 | unicode-general-category | 1.1.0 | Apache-2.0 | Authors: YesLogic Pty. Ltd. |
@@ -114,8 +110,10 @@ or under MIT No Attribution or Zlib where that is what the crate offers.
 | uuid-simd | 0.8.0 | MIT | The uuid-simd authors |
 | vsimd | 0.8.0 | MIT | The vsimd authors |
 | windows-link (Windows only) | 0.2.1 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation. |
+| windows-link (Windows only) | 0.101.0 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation. |
 | windows-sys (Windows only) | 0.61.2 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation. |
-| zerocopy | 0.8.63 | BSD-2-Clause OR Apache-2.0 OR MIT | Copyright 2023 The Fuchsia Authors; Copyright 2019 The Fuchsia Authors. |
+| windows-sys (Windows only) | 0.101.0 | MIT OR Apache-2.0 | Copyright (c) Microsoft Corporation. |
+| zerocopy | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT | Copyright 2023 The Fuchsia Authors; Copyright 2019 The Fuchsia Authors. |
 | zmij | 1.0.23 | MIT | Authors: David Tolnay |
 
 To regenerate this list after `Cargo.lock` changes, run
