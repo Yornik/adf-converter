@@ -63,8 +63,9 @@ RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps
 cargo deny --locked check          # only if cargo-deny is installed
 ```
 
-CI also tests on Linux, macOS and Windows, and runs these jobs, which `scripts/check.sh` does not
-(all of them feed the required `ci-ok` check):
+CI also tests on Linux (x86_64 and arm64) and Windows (macOS is covered by running
+`scripts/check.sh` on a Mac), and runs these jobs, which `scripts/check.sh` does not (all of them
+feed the required `ci-ok` check):
 
 ```sh
 # contract: converts every fixture with the release binary and checks the results with an
