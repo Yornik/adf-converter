@@ -46,7 +46,23 @@ acli or your own code.
 
 ## Install
 
-### Release archive (recommended)
+### From source (recommended)
+
+This is the easiest way: one command installs `adf`, and the same command updates it. There is no
+zip to unpack, no `PATH` to set up, and no macOS quarantine or Windows SmartScreen warning,
+because the binary is built on your machine.
+
+With Rust 1.100 or later ([rustup](https://rustup.rs/) installs it):
+
+```sh
+cargo install --git https://github.com/Yornik/adf-converter --locked adf-converter
+adf --version
+```
+
+This builds the newest commit on `main` and installs `adf` into `~/.cargo/bin`, which rustup puts
+on your `PATH`. Add `--tag vX.Y.Z` to build a specific release instead.
+
+### Release archive (no Rust needed)
 
 Every [release](https://github.com/Yornik/adf-converter/releases) has one zip per platform plus a
 `SHA256SUMS` file:
@@ -93,15 +109,22 @@ adf --version
   PC" for a browser download. After checking the checksum, choose **More info → Run anyway**, or
   run `Unblock-File .\adf.exe`.
 
-### From source
 
-With Rust 1.100 or later:
+### Update
 
-```sh
-cargo install --git https://github.com/Yornik/adf-converter --locked adf-converter
-```
+- **From source:** run the install command again. Cargo rebuilds `adf` when `main` has new
+  commits; add `--force` to rebuild in any case. With `--tag`, give the new tag.
+- **Release archive:** download the new zip as above, check it with `SHA256SUMS`, and copy the new
+  `adf` over the old one.
+- **The agent skill:** a copy of `skills/markdown-to-adf/` does not update itself, so refresh it
+  too. For Claude Code:
 
-This installs `adf` into `~/.cargo/bin`. Add `--tag vX.Y.Z` to build a specific release.
+  ```sh
+  tmp=$(mktemp -d) && git clone -q --depth 1 https://github.com/Yornik/adf-converter "$tmp" &&
+    rsync -a --delete "$tmp/skills/markdown-to-adf/" ~/.claude/skills/markdown-to-adf/
+  ```
+
+Check the result with `adf --version`. The [changelog](CHANGELOG.md) lists what changed.
 
 ### Update check
 

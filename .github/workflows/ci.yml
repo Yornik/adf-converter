@@ -65,7 +65,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-26, windows-2025]
+        # No macOS: hosted macOS runners are often not acquired for 15+ minutes, which held every
+        # PR behind ci-ok, and macOS behaves like Linux for adf (Unix paths, same Rust std). The
+        # macOS-only code (the ~/Library/Caches directory) is covered by `scripts/check.sh` on a
+        # Mac, and release.yml still builds both macOS targets.
+        os: [ubuntu-24.04, ubuntu-24.04-arm, windows-2025]
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read
@@ -121,7 +125,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
         with:
           tool: cargo-deny@0.22.3
           fallback: none
@@ -155,7 +159,7 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "0.13.14"
+          version: "0.13.17"
           enable-cache: false
       - name: Build the release binary
         run: cargo build --locked --release
@@ -192,14 +196,14 @@ jobs:
         run: shellcheck --external-sources scripts/*.sh
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "0.13.14"
+          version: "0.13.17"
           enable-cache: false
       - name: Validate renovate.json and release-please-config.json against their schemas
         run: |
           uvx --from 'check-jsonschema==0.40.0' check-jsonschema \
             --builtin-schema vendor.renovate .github/renovate.json
           uvx --from 'check-jsonschema==0.40.0' check-jsonschema \
-            --schemafile https://raw.githubusercontent.com/googleapis/release-please/v17.12.0/schemas/config.json \
+            --schemafile https://raw.githubusercontent.com/googleapis/release-please/v17.12.1/schemas/config.json \
             release-please-config.json
 
   schema-drift:
@@ -216,7 +220,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "0.13.14"
+          version: "0.13.17"
           enable-cache: false
       - name: Download @atlaskit/adf-schema@latest
         id: latest

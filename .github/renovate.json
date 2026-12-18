@@ -5,7 +5,7 @@
     "PR titles are Conventional Commits; the type decides what release-please does with them:",
     "deps: crates in the shipped binary (patch release, listed under Dependencies);",
     "test(deps) / chore(deps) / ci(deps) / build(deps): dev-dependencies, the fuzz workspace, CI tools and actions, the Rust toolchain (no release).",
-    "A 7-day minimum release age lets the ecosystem catch broken or malicious releases first; security fixes skip it."
+    "A 24-hour minimum release age lets the ecosystem catch broken or malicious releases first; security fixes skip it."
   ],
   "extends": [
     "config:recommended",
@@ -17,7 +17,7 @@
   "schedule": [
     "before 6am on monday"
   ],
-  "minimumReleaseAge": "7 days",
+  "minimumReleaseAge": "24 hours",
   "internalChecksFilter": "strict",
   "automerge": true,
   "automergeType": "pr",
