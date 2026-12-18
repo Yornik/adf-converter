@@ -65,7 +65,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-26, windows-2025]
+        # No macOS: hosted macOS runners are often not acquired for 15+ minutes, which held every
+        # PR behind ci-ok, and macOS behaves like Linux for adf (Unix paths, same Rust std). The
+        # macOS-only code (the ~/Library/Caches directory) is covered by `scripts/check.sh` on a
+        # Mac, and release.yml still builds both macOS targets.
+        os: [ubuntu-24.04, ubuntu-24.04-arm, windows-2025]
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read
