@@ -28,7 +28,11 @@ use serde_json::{Value, json};
 
 fn adf() -> Command {
     let mut command = Command::new(env!("CARGO_BIN_EXE_adf"));
-    command.env_remove("ADF_ERROR_FORMAT").env("NO_COLOR", "1");
+    command
+        .env_remove("ADF_ERROR_FORMAT")
+        .env("NO_COLOR", "1")
+        // Tests never touch the network.
+        .env("ADF_DISABLE_UPDATE_CHECK", "1");
     command
 }
 
@@ -149,11 +153,7 @@ fn assert_diagnostics_match_schema(diagnostics: &[Value]) {
         assert_eq!(diagnostic["schema_version"], json!(1), "{diagnostic}");
         let code = diagnostic["code"].as_str().unwrap_or_default();
         let parsed = Code::parse(code).unwrap_or_else(|| panic!("unknown code {code:?}"));
-        let severity = if parsed.severity() == Severity::Error {
-            "error"
-        } else {
-            "warning"
-        };
+        let severity = severity_name(parsed.severity());
         assert_eq!(diagnostic["severity"], json!(severity), "{diagnostic}");
         if parsed.severity() == Severity::Error {
             assert_eq!(
@@ -167,6 +167,14 @@ fn assert_diagnostics_match_schema(diagnostics: &[Value]) {
             docs.ends_with(&format!("cli-contract.md#{}", code.to_ascii_lowercase())),
             "docs URL {docs:?} does not point at the code's anchor"
         );
+    }
+}
+
+fn severity_name(severity: Severity) -> &'static str {
+    match severity {
+        Severity::Error => "error",
+        Severity::Warning => "warning",
+        Severity::Info => "info",
     }
 }
 
@@ -247,14 +255,7 @@ fn capabilities_json_matches_its_schema_and_the_code() {
         .collect();
     let expected: Vec<(&str, &str)> = Code::ALL
         .iter()
-        .map(|c| {
-            let severity = if c.severity() == Severity::Error {
-                "error"
-            } else {
-                "warning"
-            };
-            (c.as_str(), severity)
-        })
+        .map(|c| (c.as_str(), severity_name(c.severity())))
         .collect();
     assert_eq!(codes, expected, "every code, in documentation order");
 

@@ -11,6 +11,7 @@ mod info;
 mod input;
 mod output;
 mod report;
+mod update;
 mod validate;
 
 use std::ffi::OsString;
@@ -132,8 +133,12 @@ fn run_args(args: Vec<OsString>) -> u8 {
     match Cli::try_parse_from(args) {
         Ok(cli) => match Reporter::from_args(&cli.global) {
             Ok(reporter) => {
+                let update = update::start(&cli.global);
                 let outcome = dispatch(&cli.command);
-                finish(outcome, reporter)
+                let exit = finish(outcome, reporter);
+                // After the command's output, and never changing its exit code.
+                update::finish(update, reporter);
+                exit
             }
             Err((reporter, diagnostic)) => {
                 reporter.emit(&[diagnostic], None);

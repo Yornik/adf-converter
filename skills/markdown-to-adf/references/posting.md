@@ -31,6 +31,12 @@ Without `gh`, download the zip and `SHA256SUMS` from
 <https://github.com/Yornik/adf-converter/releases/latest>. With Rust installed:
 `cargo install --git https://github.com/Yornik/adf-converter --locked adf-converter`.
 
+**Updating** works the same way (the same commands install the newer version over the old one),
+and also only with the user's agreement. `adf` tells you when it is due: an `I_UPDATE_AVAILABLE`
+notice on stderr (see [troubleshooting.md](troubleshooting.md#info)). That weekly check asks GitHub
+for the newest version, so GitHub sees the user's IP address; `--disable-update-check` or
+`ADF_DISABLE_UPDATE_CHECK=1` turns it off.
+
 ## Credentials
 
 The recipes expect these environment variables. They are the user's; `adf` doesn't read them.

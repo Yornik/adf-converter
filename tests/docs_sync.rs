@@ -93,7 +93,7 @@ fn every_documented_code_exists() {
         let Some(id) = piece.split('"').next() else {
             continue;
         };
-        let is_code = id.starts_with("e_") || id.starts_with("w_");
+        let is_code = id.starts_with("e_") || id.starts_with("w_") || id.starts_with("i_");
         if is_code && !known.contains(id) {
             stale.push(id.to_owned());
         }

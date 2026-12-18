@@ -2,7 +2,7 @@
 
 **Write Markdown. Post it to Jira and Confluence as real formatting.**
 
-`adf` converts Markdown ⇄ Atlassian Document Format (ADF) for Jira and Confluence, offline, for
+`adf` converts Markdown ⇄ Atlassian Document Format (ADF) for Jira and Confluence, locally, for
 humans and AI agents.
 
 [![CI](https://github.com/Yornik/adf-converter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Yornik/adf-converter/actions/workflows/ci.yml)
@@ -20,10 +20,11 @@ humans and AI agents.
 > [Atlassian Support](https://support.atlassian.com/); report problems with this tool in the
 > [adf-converter issue tracker](https://github.com/Yornik/adf-converter/issues).
 
-`adf` is a single self-contained binary that works offline: it never makes network requests and
-never sees your credentials; it reads only its input and, if you pass `--include-root DIR`, the
-CSV files that the Markdown names under `DIR`. You post its output with `curl`, acli or your own
-code.
+`adf` is a single self-contained binary that converts locally: it never sends your documents
+anywhere and never sees your credentials; it reads only its input and, if you pass
+`--include-root DIR`, the CSV files that the Markdown names under `DIR`. Its only network access is
+a [weekly update check](#update-check), which you can turn off. You post its output with `curl`,
+acli or your own code.
 
 ## Why
 
@@ -101,6 +102,34 @@ cargo install --git https://github.com/Yornik/adf-converter --locked adf-convert
 ```
 
 This installs `adf` into `~/.cargo/bin`. Add `--tag vX.Y.Z` to build a specific release.
+
+### Update check
+
+About once a week, `adf` checks whether a newer release exists, and if so prints one notice on
+stderr after its normal output, for example
+`info[I_UPDATE_AVAILABLE]: adf 0.8.0 is available (this is 0.7.1)` (a JSON line when stderr is not
+a terminal, so agents see it too). It works the same for release zips and source builds. The
+notice never changes stdout, output files or the exit code, and `-q` hides it. To update, run the
+`cargo install` command above again, or download the new zip.
+
+- **How:** when the last check is more than 7 days old, `adf` runs `curl` (if it is installed) to
+  fetch
+  [`.release-please-manifest.json`](https://raw.githubusercontent.com/Yornik/adf-converter/main/.release-please-manifest.json)
+  from `raw.githubusercontent.com`, with a 2-second limit, while your command runs.
+- **Cache:** the newest version is cached for 7 days in `update-check.json`, in
+  `$XDG_CACHE_HOME/adf/` if that is set, else `~/Library/Caches/adf/` on macOS,
+  `%LOCALAPPDATA%\adf\` on Windows and `~/.cache/adf/` on Linux. Delete the file to check again.
+- **Failures are silent:** no `curl`, no network or a bad answer give no message and no other exit
+  code; `adf` tries again a day later.
+- **Timing:** the manifest on `main` changes when a release is merged, a few minutes before the
+  release zips are published, so the notice may appear a few minutes before the zip exists.
+
+> [!NOTE]
+> **Privacy:** about once a week, GitHub sees your IP address and that you asked for this file.
+> `adf` sends nothing else: no documents, file names, options or credentials. To avoid the
+> request, run `adf` with `--disable-update-check`, or set `ADF_DISABLE_UPDATE_CHECK=1` in your
+> environment. The check is off automatically when the `CI` environment variable is set (as in
+> GitHub Actions and most CI systems).
 
 ## Quick start for humans
 
@@ -333,8 +362,10 @@ cargo-deny) locally.
 
 ## Security
 
-`adf` treats all input as untrusted, enforces size and nesting limits, and makes no network
-requests. It reads no file the Markdown names unless you pass `--include-root DIR`; then the
+`adf` treats all input as untrusted and enforces size and nesting limits. Its only network
+request is the [weekly update check](#update-check) (one HTTPS GET to `raw.githubusercontent.com`
+through `curl`, which sends none of your data), off with `--disable-update-check` or
+`ADF_DISABLE_UPDATE_CHECK=1`. It reads no file the Markdown names unless you pass `--include-root DIR`; then the
 Markdown decides which files under `DIR` are read, so `DIR` must hold only data you are willing to
 publish (see [Including a CSV file](docs/syntax.md#including-a-csv-file)). To report a
 vulnerability, see [SECURITY.md](SECURITY.md); please don't open a public issue.

@@ -79,6 +79,8 @@ impl Sandbox {
             .env("JIRA_EMAIL", "tester@example.invalid")
             .env("JIRA_API_TOKEN", token)
             .env("FAKE_LOG", self.dir.join("curl.log"))
+            // adf's update check would run this fake curl too; tests never touch the network.
+            .env("ADF_DISABLE_UPDATE_CHECK", "1")
             .output()
             .unwrap()
     }

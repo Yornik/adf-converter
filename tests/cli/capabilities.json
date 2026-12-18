@@ -753,6 +753,12 @@
       "severity": "warning",
       "exit_code": 0,
       "summary": "A table with merged cells was written as CSV by repeating the text of a merged cell in every cell it covers."
+    },
+    {
+      "code": "I_UPDATE_AVAILABLE",
+      "severity": "info",
+      "exit_code": 0,
+      "summary": "A newer adf release is available; this notice goes to stderr only and never changes the exit code."
     }
   ],
   "limits": {

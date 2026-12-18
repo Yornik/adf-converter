@@ -55,12 +55,13 @@ unused-allowed-license = "allow"
 multiple-versions = "warn"
 wildcards = "deny"
 allow-wildcard-paths = true
-# adf is a pure, offline converter: no network stack, no TLS, no async runtime, no C crypto or
-# regex libraries. jsonschema is used with `default-features = false` for exactly this reason.
+# adf is a pure converter: no network stack, no TLS, no async runtime, no C crypto or regex
+# libraries. jsonschema is used with `default-features = false` for exactly this reason. Its one
+# request, the weekly update check (src/cli/update.rs), runs the external `curl` program instead.
 deny = [
-  { crate = "reqwest", reason = "no network access: adf never makes HTTP requests" },
-  { crate = "hyper", reason = "no network access: adf never makes HTTP requests" },
-  { crate = "rustls", reason = "no TLS: adf never makes network requests" },
+  { crate = "reqwest", reason = "no HTTP stack: the update check runs the external curl" },
+  { crate = "hyper", reason = "no HTTP stack: the update check runs the external curl" },
+  { crate = "rustls", reason = "no TLS stack: the update check runs the external curl" },
   { crate = "tokio", reason = "no async runtime: adf is a synchronous converter" },
   { crate = "ring", reason = "no crypto/C code: keeps release builds pure Rust" },
   { crate = "aws-lc-sys", reason = "no C toolchain dependency (pulled in by TLS stacks)" },

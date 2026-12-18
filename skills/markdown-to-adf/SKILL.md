@@ -1,8 +1,8 @@
 ---
 name: markdown-to-adf
-description: Converts Markdown to Atlassian Document Format (ADF) JSON, and ADF back to Markdown, with the offline `adf` CLI, so Jira comments, Jira issue descriptions, rich-text custom fields and Confluence pages render with real headings, lists, tables, code blocks, panels, mentions and status lozenges, including tables built from CSV or TSV files and tables exported as CSV. Use when posting, editing or updating Jira or Confluence comments, descriptions or pages from Markdown through the REST API, curl or acli; when embedding screenshots, images or uploaded attachments, or tables from CSV/TSV/spreadsheet data, in a Jira comment, description or Confluence page; when reading a Jira issue, comment or Confluence page as Markdown, or a table in it as CSV; or when the user mentions ADF, Atlassian Document Format, or formatted Jira comments.
+description: Converts Markdown to Atlassian Document Format (ADF) JSON, and ADF back to Markdown, with the local `adf` CLI, so Jira comments, Jira issue descriptions, rich-text custom fields and Confluence pages render with real headings, lists, tables, code blocks, panels, mentions and status lozenges, including tables built from CSV or TSV files and tables exported as CSV. Use when posting, editing or updating Jira or Confluence comments, descriptions or pages from Markdown through the REST API, curl or acli; when embedding screenshots, images or uploaded attachments, or tables from CSV/TSV/spreadsheet data, in a Jira comment, description or Confluence page; when reading a Jira issue, comment or Confluence page as Markdown, or a table in it as CSV; or when the user mentions ADF, Atlassian Document Format, or formatted Jira comments.
 license: MIT
-compatibility: Requires the adf CLI (adf-converter 0.1.0 or later, https://github.com/Yornik/adf-converter) on PATH; native CSV and TSV (adf convert --from csv, --to csv) needs adf 0.3.0 or later; adf:attachment file links need 0.4.0 or later. adf works offline; posting needs curl (or acli), jq for some recipes, python3 for scripts/csv2md.py (optional; only the fallback for adf before 0.3.0), network access and Atlassian credentials in environment variables.
+compatibility: Requires the adf CLI (adf-converter 0.1.0 or later, https://github.com/Yornik/adf-converter) on PATH; native CSV and TSV (adf convert --from csv, --to csv) needs adf 0.3.0 or later; adf:attachment file links need 0.4.0 or later. adf converts locally, plus a weekly update check on GitHub; posting needs curl (or acli), jq for some recipes, python3 for scripts/csv2md.py (optional; only the fallback for adf before 0.3.0), network access and Atlassian credentials in environment variables.
 metadata:
   repository: https://github.com/Yornik/adf-converter
   min-cli-version: "0.1.0"
@@ -11,8 +11,8 @@ metadata:
 # Markdown ⇄ ADF for Jira and Confluence
 
 Jira Cloud (REST API v3) and Confluence Cloud store rich text as ADF JSON. Write Markdown, let
-`adf` turn it into valid ADF, and post that. `adf` never touches the network; you post its output
-with `curl` or acli.
+`adf` turn it into valid ADF, and post that. `adf` never sends your content anywhere; you post its
+output with `curl` or acli.
 
 ## Rules
 
@@ -27,6 +27,9 @@ with `curl` or acli.
   variable is set with `test -n "$JIRA_API_TOKEN"`, never by echoing it.
 - Post only where the user asked. Don't comment on many issues (JQL, loops) unless asked to.
 - Write Markdown to a file with a quoted heredoc (`<<'EOF'`), not as a shell-quoted string.
+- **`I_UPDATE_AVAILABLE` on stderr** (severity `info`) means a newer `adf` exists; the command
+  worked. Tell the user and give the update command from its `hint`. Don't update without the
+  user's agreement.
 - **Never pass `--include-root` on your own initiative**, and never to a home directory, a
   repository, `/`, or any directory with more than the data to include. It lets the Markdown choose
   which files `adf` reads and publishes. Use it only when the user asked to include a CSV file in

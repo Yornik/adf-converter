@@ -73,13 +73,19 @@ pub(crate) struct GlobalArgs {
     #[arg(long, value_enum, global = true, value_name = "FORMAT")]
     pub error_format: Option<ErrorFormat>,
 
-    /// Do not print warnings (errors are always printed; exit codes are unchanged)
+    /// Do not print warnings or notices (errors are always printed; exit codes are unchanged)
     #[arg(short, long, global = true)]
     pub quiet: bool,
 
     /// Never use colour (also: the NO_COLOR environment variable)
     #[arg(long, global = true)]
     pub no_color: bool,
+
+    /// Do not check for a newer adf release (also: ADF_DISABLE_UPDATE_CHECK=1; off when CI is
+    /// set)
+    // Not clap's `env`: `update::disabled` reads the variables with its own rules.
+    #[arg(long, global = true)]
+    pub disable_update_check: bool,
 }
 
 #[derive(Debug, Subcommand)]

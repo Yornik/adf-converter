@@ -50,6 +50,8 @@ requested_version=${2:-}
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
+# Running the packaged binary (completions) never checks for updates.
+export ADF_DISABLE_UPDATE_CHECK=1
 
 # --- Version -----------------------------------------------------------------------------------
 # The first `version = "…"` line of the [package] table in Cargo.toml.

@@ -34,8 +34,8 @@ adf completions bash|zsh|fish|powershell|elvish
 adf version [--json]            (also: adf --version)
 ```
 
-`--error-format`, `-q/--quiet` and `--no-color` are global: every command accepts them (see
-[Diagnostics](#diagnostics)). There is no default subcommand: `adf FILE` is a usage error
+`--error-format`, `-q/--quiet`, `--no-color` and `--disable-update-check` are global: every
+command accepts them (see [Diagnostics](#diagnostics) and [Update check](#update-check)). There is no default subcommand: `adf FILE` is a usage error
 (`E_USAGE`, exit 2).
 
 ### `convert`
@@ -291,7 +291,12 @@ stdout carries **only** the result. Diagnostics always go to **stderr**.
 
 Scripts should match on `code`; `message` and `hint` are written for people.
 
+- `severity` is `error` (`E_` codes), `warning` (`W_` codes) or `info` (`I_` codes).
 - Errors have `"severity":"error"` and an extra `"exit_code"`.
+- Info diagnostics are notices about `adf` itself, never about the document (the only one is
+  [`I_UPDATE_AVAILABLE`](#update-check)). They are printed only on stderr, after the command's
+  output; they are never in a `validate --json` report or any other stdout output, never change the
+  exit code, and `--strict` ignores them.
 - `location` fields are optional:
   - `file`: `"-"` for stdin;
   - `line`, `column`: 1-based, columns count characters;
@@ -305,7 +310,7 @@ Scripts should match on `code`; `message` and `hint` are written for people.
 - `hint` is optional.
 
 **Text**: `comment.md:12:3: warning[W_IMAGE_AS_LINK]: message (hint: …)`. For ADF locations:
-`doc.json#/content/0: error[E_SCHEMA]: …`.
+`doc.json#/content/0: error[E_SCHEMA]: …`. A notice: `info[I_UPDATE_AVAILABLE]: …`.
 
 **At most 100 per code.** Every command lists at most 100 diagnostics of each code, in document
 order, so a document with thousands of problems cannot flood stderr (or an agent's context). The
@@ -316,7 +321,8 @@ rest of a code are replaced by one diagnostic of the same code and severity, wit
 always listed.
 
 **Other switches:**
-- `-q/--quiet` suppresses warnings. Errors are always printed, and exit codes are unchanged.
+- `-q/--quiet` suppresses warnings and info notices. Errors are always printed, and exit codes
+  are unchanged.
 - `NO_COLOR` and `--no-color` disable colour. Colour is only used on a terminal: for diagnostics on
   stderr, and for `--help` on stdout (not on Windows). Piped or redirected output never contains
   escape sequences.
@@ -406,17 +412,70 @@ Jira's field limit).
 ADF → Markdown lists at most 20 `W_INPUT_SCHEMA` warnings and at most 100 of each other code. One
 more warning of the same code, without a location, counts the rest.
 
+### Info
+
+Notices about `adf` itself. They go to stderr only, after the command's output, and never change
+the exit code (see [Diagnostics](#diagnostics)).
+
+| Code | Meaning |
+|---|---|
+| <a id="i_update_available"></a>`I_UPDATE_AVAILABLE` | A newer `adf` release is available: `adf 0.8.0 is available (this is 0.7.1)`. No location; the hint gives the update command and the off switches. Printed at most once per run, by the [update check](#update-check). Agents: tell the user, and do not update without their agreement. |
+
 ## Environment variables
 
 | Variable | Effect |
 |---|---|
 | `ADF_ERROR_FORMAT` | Default for `--error-format` (`auto`, `text`, `json`; ASCII case and surrounding spaces are ignored). Unset or empty means `auto`. `--error-format` overrides it. Any other value is a usage error (`E_USAGE`, exit 2) that names the variable, unless `--error-format` is given. |
 | `NO_COLOR` | Disables colour. |
+| `ADF_DISABLE_UPDATE_CHECK` | Any value other than empty or `0` (surrounding spaces are ignored) turns the [update check](#update-check) off, like `--disable-update-check`. |
+| `CI` | Any value other than empty, `0` or `false` (ASCII case and surrounding spaces are ignored) turns the [update check](#update-check) off. |
+| `XDG_CACHE_HOME`, `HOME`, `LOCALAPPDATA` | Locate the update check's cache file (only an absolute path is used). |
 
-No other environment variables are read. `adf` never reads config files and never makes network
-requests. The only files it reads are the input, and, only with `--include-root DIR`, the CSV
-files that `![alt](adf:csv/PATH)` images name under `DIR` (see
-[Including a CSV file](syntax.md#including-a-csv-file)).
+No other environment variables are read (the `curl` that the update check runs reads its own,
+such as `HTTPS_PROXY`). `adf` never reads config files. The only files it reads are the input, the
+update check's cache file, and, only with `--include-root DIR`, the CSV files that
+`![alt](adf:csv/PATH)` images name under `DIR` (see
+[Including a CSV file](syntax.md#including-a-csv-file)). The only file it writes besides `-o` is
+that cache file, and its only network request is the update check's.
+
+## Update check
+
+At most once a week, `adf` asks GitHub which release is the newest, and tells you on stderr when
+it is newer than the running build. It works the same for release zips and source builds: it
+compares the build's own version (`Cargo.toml`) with the newest release.
+
+- **Off switches** (no request, no cache file, no notice): `--disable-update-check` (a global flag),
+  `ADF_DISABLE_UPDATE_CHECK=1`, and `CI` set (see [Environment variables](#environment-variables)).
+  `--help`, `--version` and usage errors from clap never check either.
+- **Cache.** The newest version is kept in `update-check.json` in an `adf` directory under the
+  cache directory: `$XDG_CACHE_HOME/adf/` if `XDG_CACHE_HOME` is set, else `~/Library/Caches/adf/`
+  on macOS, `%LOCALAPPDATA%\adf\` on Windows, `~/.cache/adf/` elsewhere. Its content is
+  `{"checked_at":1766000000,"next_check":1766604800,"latest":"0.8.0"}` (Unix seconds), written
+  atomically. A missing, unreadable or invalid file counts as no check yet; without a cache
+  directory, or if the file cannot be written, `adf` never makes the request.
+- **Request.** Only when `next_check` has passed (7 days after a successful check), `adf` runs the
+  external `curl` program once:
+  `curl -fsS --max-time 2 https://raw.githubusercontent.com/Yornik/adf-converter/main/.release-please-manifest.json`
+  (stdin closed, stderr discarded). It sends nothing else: no input, no file names, no options,
+  not the version of `adf`; only curl's usual request headers. GitHub sees the request and your IP
+  address, about once a week. The
+  answer must be a JSON object whose `"."` key is a version `MAJOR.MINOR.PATCH` (optionally with a
+  leading `v`); `adf` never prints or uses anything else from it.
+- **Failures are silent.** If `curl` is missing, fails, times out or returns anything else, there is
+  no message and the exit code is unchanged. The attempt is recorded before `curl` starts
+  (`next_check` one day later), so a failing network is tried again after one day, not on every
+  run, and the last known version is kept.
+- **Time.** The request runs in the background while the command runs. At the end, `adf` waits for
+  it only for what is left of 2 seconds since the command started; when the cache is fresh, there
+  is no request and no wait.
+- **Notice.** On every run, when the cached (or just fetched) version is newer than this build
+  (numeric `MAJOR.MINOR.PATCH` comparison; a pre-release build is older than its release),
+  `adf` prints one [`I_UPDATE_AVAILABLE`](#i_update_available) notice to stderr after the
+  command's output, in the selected diagnostic format (a JSON line when stderr is not a terminal).
+  stdout, output files and exit codes are never affected; `-q` hides the notice.
+- **Timing of releases.** release-please updates the manifest on `main` when a release PR is
+  merged, a few minutes before the release zips are published, so the notice can appear a few
+  minutes before the zip of that release can be downloaded.
 
 ## Limits
 

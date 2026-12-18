@@ -118,7 +118,11 @@ Global options:
           - json: One JSON object per line (schemas/diagnostic.v1.json)
 
   -q, --quiet
-          Do not print warnings (errors are always printed; exit codes are unchanged)
+          Do not print warnings or notices (errors are always printed; exit codes are unchanged)
 
       --no-color
           Never use colour (also: the NO_COLOR environment variable)
+
+      --disable-update-check
+          Do not check for a newer adf release (also: ADF_DISABLE_UPDATE_CHECK=1; off when CI is
+          set)

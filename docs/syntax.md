@@ -250,7 +250,7 @@ label.
 #### File media (`adf:media` images)
 
 Jira and Confluence store an uploaded screenshot or image as a reference to a Media Services file
-(a `media` node of type `file`), not as a URL. `adf` is offline: it never uploads a file and never
+(a `media` node of type `file`), not as a URL. `adf` never uploads a file and never
 looks an id up. You upload the file with `curl`, acli or your own code, learn its media id, and
 write that id here. [Attaching files and screenshots](posting.md#attaching-files-and-screenshots)
 shows the steps.
