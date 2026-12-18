@@ -324,7 +324,7 @@ When the result changes what the docs say:
 ## Routine maintenance
 
 - **Renovate PRs** (crates, `Cargo.lock` maintenance, GitHub Actions, the Rust toolchain, pinned
-  CI tools): Renovate proposes updates on Monday mornings, once a release is at least 7 days old
+  CI tools): Renovate proposes updates on Monday mornings, once a release is at least 24 hours old
   (security fixes skip the wait), and squash-merges each PR itself as soon as every CI check is
   green. Its titles are Conventional Commits: `deps:` (shipped crates, lock maintenance) releases a
   patch version; `test(deps)`, `chore(deps)` (fuzz workspace), `ci(deps)` and `build(deps)` (Rust
