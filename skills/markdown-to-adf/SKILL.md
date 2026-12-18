@@ -60,6 +60,7 @@ script does, and it passes the token to curl on stdin, never on a command line.
 ```sh
 scripts/jira.sh read PROJ-123 --comments        # description and comments as Markdown
 scripts/jira.sh comment PROJ-123 comment.md     # formatted comment from a Markdown file
+scripts/jira.sh comment PROJ-123 comment.md --softbreak hardbreak   # same, keep line breaks
 scripts/jira.sh describe PROJ-123 body.md       # replace the description
 ```
 
@@ -188,6 +189,19 @@ tables, links), plus:
 | `[https://site.atlassian.net/browse/PROJ-1](adf:card)` | smart link card |
 | `![shot.png](adf:media/<media-id>?width=W&height=H)` | an uploaded image (file you already attached; the id is not the attachment id) |
 | `[report.pdf](adf:attachment/<media-id>)` | a reference to an attached file by name, `adf` 0.4.0 or later (older versions keep the text and report `W_UNKNOWN_EXTENSION`): a paragraph of only such links is a media group, a link amid text is an inline file (rendering in the products is not verified) |
+
+**Line breaks:** a newline inside a paragraph is a space (CommonMark), so these two lines
+become one line in Jira:
+
+```markdown
+> [!IMPORTANT]
+> **Cause:** the nightly import job.
+> **Result:** each run took ten times longer.
+```
+
+To keep the line breaks, add `--softbreak hardbreak` to `adf convert` and `adf validate` (and to
+`scripts/jira.sh comment` or `describe`; it passes extra options to `adf convert`), or end each
+line with `\`. Comments written like chat messages usually want `hardbreak`.
 
 To embed an uploaded screenshot, follow "Attaching files and screenshots" in
 [references/posting.md](references/posting.md#attaching-files-and-screenshots): upload with `curl`,

@@ -17,7 +17,12 @@ config=$(cat)
 printf '%s' "$config" | grep -q '^user = ' && echo "CONFIG: user" >> "$FAKE_LOG"
 out=""; url=""
 while [ $# -gt 0 ]; do
-  case "$1" in -o) out="$2"; shift 2 ;; http*) url="$1"; shift ;; *) shift ;; esac
+  case "$1" in
+    -o) out="$2"; shift 2 ;;
+    --data-binary) cp "${2#@}" "$FAKE_LOG.body"; shift 2 ;;
+    http*) url="$1"; shift ;;
+    *) shift ;;
+  esac
 done
 case "$url" in
   */comment) body='{"id":"10001","comments":[]}' ;;
@@ -41,6 +46,10 @@ impl Sandbox {
         fs::write(&curl, FAKE_CURL).unwrap();
         fs::set_permissions(&curl, fs::Permissions::from_mode(0o755)).unwrap();
         Self { dir }
+    }
+
+    fn posted_body(&self) -> String {
+        fs::read_to_string(self.dir.join("curl.log.body")).unwrap_or_default()
     }
 
     fn log(&self) -> String {
@@ -140,6 +149,58 @@ fn a_failed_conversion_posts_nothing() {
     // Strict mode is not used by the script, so make the conversion fail on an oversized input.
     fs::write(&json, "a".repeat(2 * 1024 * 1024)).unwrap();
     let out = sandbox.run(&["comment", "DEMO-1", json.to_str().unwrap()], TOKEN);
+    assert!(!out.status.success());
+    assert!(
+        sandbox.log().is_empty(),
+        "nothing may be posted:\n{}",
+        sandbox.log()
+    );
+}
+
+#[test]
+fn passes_extra_options_to_adf_convert() {
+    if Command::new("jq").arg("--version").output().is_err() {
+        eprintln!("jq is not installed; skipping");
+        return;
+    }
+    let sandbox = Sandbox::new("passthrough");
+    let md = sandbox.dir.join("lines.md");
+    fs::write(&md, "first line\nsecond line\n").unwrap();
+    let md = md.to_str().unwrap();
+
+    let plain = sandbox.run(&["comment", "DEMO-1", md], TOKEN);
+    assert!(plain.status.success(), "{}", text(&plain.stderr));
+    assert!(!sandbox.posted_body().contains("hardBreak"));
+
+    let kept = sandbox.run(
+        &["comment", "DEMO-1", md, "--softbreak", "hardbreak"],
+        TOKEN,
+    );
+    assert!(kept.status.success(), "{}", text(&kept.stderr));
+    assert!(sandbox.posted_body().contains("hardBreak"));
+
+    let described = sandbox.run(
+        &["describe", "DEMO-1", md, "--softbreak", "hardbreak"],
+        TOKEN,
+    );
+    assert!(described.status.success(), "{}", text(&described.stderr));
+    assert!(sandbox.posted_body().contains("hardBreak"));
+}
+
+#[test]
+fn a_bad_extra_option_posts_nothing() {
+    let sandbox = Sandbox::new("badoption");
+    let md = sandbox.dir.join("x.md");
+    fs::write(&md, "body\n").unwrap();
+    let out = sandbox.run(
+        &[
+            "comment",
+            "DEMO-1",
+            md.to_str().unwrap(),
+            "--no-such-option",
+        ],
+        TOKEN,
+    );
     assert!(!out.status.success());
     assert!(
         sandbox.log().is_empty(),
