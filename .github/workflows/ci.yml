@@ -123,7 +123,7 @@ jobs:
           persist-credentials: false
       - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
         with:
-          tool: cargo-deny@0.22.0
+          tool: cargo-deny@0.22.3
           fallback: none
       - name: cargo deny (advisories, bans, licenses, sources)
         run: cargo deny --locked check
@@ -155,7 +155,7 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "0.13.9"
+          version: "0.13.14"
           enable-cache: false
       - name: Build the release binary
         run: cargo build --locked --release
@@ -192,14 +192,14 @@ jobs:
         run: shellcheck --external-sources scripts/*.sh
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "0.13.9"
+          version: "0.13.14"
           enable-cache: false
       - name: Validate renovate.json and release-please-config.json against their schemas
         run: |
-          uvx --from 'check-jsonschema==0.39.0' check-jsonschema \
+          uvx --from 'check-jsonschema==0.40.0' check-jsonschema \
             --builtin-schema vendor.renovate .github/renovate.json
-          uvx --from 'check-jsonschema==0.39.0' check-jsonschema \
-            --schemafile https://raw.githubusercontent.com/googleapis/release-please/v17.11.2/schemas/config.json \
+          uvx --from 'check-jsonschema==0.40.0' check-jsonschema \
+            --schemafile https://raw.githubusercontent.com/googleapis/release-please/v17.12.0/schemas/config.json \
             release-please-config.json
 
   schema-drift:
@@ -216,7 +216,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "0.13.9"
+          version: "0.13.14"
           enable-cache: false
       - name: Download @atlaskit/adf-schema@latest
         id: latest
@@ -238,7 +238,7 @@ jobs:
           while IFS= read -r -d '' f; do files+=("$f"); done \
             < <(find tests/fixtures -type f -name '*.adf.json' -print0 | LC_ALL=C sort -z)
           [[ ${#files[@]} -gt 0 ]] || { echo "::error::no goldens under tests/fixtures"; exit 1; }
-          uvx --from 'check-jsonschema==0.39.0' check-jsonschema \
+          uvx --from 'check-jsonschema==0.40.0' check-jsonschema \
             --schemafile "$RUNNER_TEMP/latest-full.json" "${files[@]}"
 
   ci-ok:
