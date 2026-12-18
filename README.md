@@ -136,9 +136,9 @@ info[I_UPDATE_AVAILABLE]: adf 0.9.0 is available (this is 0.8.0) (hint: update w
 ```
 
 When stderr is not a terminal it is a JSON line instead, so agents see it too (the full line is in
-the [CLI contract](docs/cli-contract.md#update-check)). It works the same for release zips and source builds. The
-notice never changes stdout, output files or the exit code, and `-q` hides it. To update, run the
-`cargo install` command above again, or download the new zip.
+the [CLI contract](docs/cli-contract.md#update-check)). It works the same for release zips and
+source builds. The notice never changes stdout, output files or the exit code, and `-q` hides it.
+To update `adf` and the agent skill, follow [Update](#update).
 
 - **How:** when the last check is more than 7 days old, `adf` runs `curl` (if it is installed) to
   fetch
