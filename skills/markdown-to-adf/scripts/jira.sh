@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Read and post Jira Cloud content as Markdown with `adf`, using JIRA_API_TOKEN.
 #
-#   jira.sh read     KEY [--comments]   description (and comments) as Markdown on stdout
-#   jira.sh comment  KEY FILE.md        add FILE.md as a formatted comment
-#   jira.sh describe KEY FILE.md        replace the description with FILE.md
+#   jira.sh read     KEY [--comments]         description (and comments) as Markdown on stdout
+#   jira.sh comment  KEY FILE.md [OPTION...]  add FILE.md as a formatted comment
+#   jira.sh describe KEY FILE.md [OPTION...]  replace the description with FILE.md
+# OPTIONs go to `adf convert`, for example --softbreak hardbreak to keep line breaks.
 #
 # Needs: adf, curl, jq, and
 #   JIRA_BASE_URL   https://your-site.atlassian.net (no trailing slash)
@@ -16,7 +17,7 @@
 set -euo pipefail
 
 usage() {
-  sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//' >&2
+  sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//' >&2
   exit 2
 }
 
@@ -101,14 +102,15 @@ main() {
     comment | describe)
       [ $# -ge 3 ] || usage
       local file="$3"
+      shift 3
       [ -f "$file" ] || die "$file is not a file"
       if [ "$action" = comment ]; then
-        adf convert "$file" -e jira-comment -o "$work/body.json"
+        adf convert "$file" -e jira-comment "$@" -o "$work/body.json"
         jcurl -X POST -H 'Content-Type: application/json' --data-binary @"$work/body.json" \
           -o "$work/response.json" "$JIRA_BASE_URL/rest/api/3/issue/$key/comment"
         printf 'comment %s added to %s\n' "$(jq -r '.id' "$work/response.json")" "$key"
       else
-        adf convert "$file" -e jira-description -o "$work/body.json"
+        adf convert "$file" -e jira-description "$@" -o "$work/body.json"
         jcurl -X PUT -H 'Content-Type: application/json' --data-binary @"$work/body.json" \
           "$JIRA_BASE_URL/rest/api/3/issue/$key"
         printf 'description of %s replaced\n' "$key"
