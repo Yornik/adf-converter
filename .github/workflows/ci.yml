@@ -159,7 +159,7 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "0.13.14"
+          version: "0.13.17"
           enable-cache: false
       - name: Build the release binary
         run: cargo build --locked --release
@@ -196,14 +196,14 @@ jobs:
         run: shellcheck --external-sources scripts/*.sh
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "0.13.14"
+          version: "0.13.17"
           enable-cache: false
       - name: Validate renovate.json and release-please-config.json against their schemas
         run: |
           uvx --from 'check-jsonschema==0.40.0' check-jsonschema \
             --builtin-schema vendor.renovate .github/renovate.json
           uvx --from 'check-jsonschema==0.40.0' check-jsonschema \
-            --schemafile https://raw.githubusercontent.com/googleapis/release-please/v17.12.0/schemas/config.json \
+            --schemafile https://raw.githubusercontent.com/googleapis/release-please/v17.12.1/schemas/config.json \
             release-please-config.json
 
   schema-drift:
@@ -220,7 +220,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "0.13.14"
+          version: "0.13.17"
           enable-cache: false
       - name: Download @atlaskit/adf-schema@latest
         id: latest
