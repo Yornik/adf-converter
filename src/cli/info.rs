@@ -297,12 +297,14 @@ fn section(document: &str, heading: &str) -> String {
 }
 
 fn code_list() -> String {
-    let mut text =
-        String::from("Diagnostic codes (errors exit with the code shown; warnings exit 0):\n\n");
+    let mut text = String::from(
+        "Diagnostic codes (errors exit with the code shown; warnings and info exit 0):\n\n",
+    );
     for &code in Code::ALL {
         let severity = match code.severity() {
             Severity::Error => format!("error {}", code.exit_code()),
             Severity::Warning => "warning".to_owned(),
+            Severity::Info => "info".to_owned(),
         };
         let _ = writeln!(
             text,
@@ -333,6 +335,9 @@ fn explain_code(code: Code) -> String {
         }
         Severity::Warning => {
             let _ = writeln!(text, "{} (warning)\n", code.as_str());
+        }
+        Severity::Info => {
+            let _ = writeln!(text, "{} (info)\n", code.as_str());
         }
     }
     let _ = writeln!(text, "{}\n", code.summary());

@@ -1,7 +1,8 @@
 # adf-converter
 
 Rust CLI `adf` that converts Markdown to Atlassian Document Format (ADF) JSON for Jira and
-Confluence, and ADF back to Markdown. Pure converter: no network I/O, no credentials. Independent
+Confluence, and ADF back to Markdown. Pure converter: no credentials, and no network I/O except the
+opt-out weekly update check (`src/cli/update.rs`, `docs/cli-contract.md#update-check`). Independent
 project, not affiliated with Atlassian.
 
 Stack: Rust 1.99 (pinned in `rust-toolchain.toml`), edition 2024, pulldown-cmark 0.13 (+ linkify
@@ -128,7 +129,10 @@ Add new codes at the end of their group in `src/diagnostics.rs`. Never rename or
   `#anchor`). Everything else becomes plain text with `W_UNSAFE_URL`.
 - Strip control characters (`W_CONTROL_CHAR`). Never echo large chunks of input in messages.
 - No network calls, no subprocesses, no config files, and no environment variables beyond those in
-  `docs/cli-contract.md`. File access: the CLI reads its input and writes `-o`; the library reads
+  `docs/cli-contract.md`. The one exception is the update check in `src/cli/update.rs`: it runs the
+  external `curl` for the release-please manifest at most once a week, is off with
+  `--disable-update-check`, `ADF_DISABLE_UPDATE_CHECK` or `CI`, and tests always turn it off.
+  File access: the CLI reads its input and writes `-o`; the library reads
   files only in `src/md/include.rs`, only for `![alt](adf:csv/PATH)` includes under an explicit
   `--include-root` (never a default root), and no other file access exists in the library
   (`tests/source_lints.rs` checks it). Every include path is validated as text, resolved inside the
@@ -169,5 +173,5 @@ Treat these as P0/P1 (block the merge):
 - **Ask first:** new dependencies or `Cargo.toml` changes; contract changes; edits under
   `.github/`; updating the vendored schema in `schemas/adf/`; deleting or loosening tests.
 - **Never:** commit secrets or tokens; hand-edit blessed files, the generated `docs/assets/*.svg`
-  or `schemas/adf/full.json`; add network I/O; call a real Jira or Confluence site from tests or
-  CI; use employer or customer content anywhere in the repository; push to `main`.
+  or `schemas/adf/full.json`; add network I/O beyond the update check; call a real Jira or
+  Confluence site from tests or CI; use employer or customer content anywhere in the repository; push to `main`.

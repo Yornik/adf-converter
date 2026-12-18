@@ -40,6 +40,9 @@ check_jsonschema() {
 
 cd "$(dirname "$0")/.."
 
+# The checks never touch the network: no update check (CI sets CI=true too).
+export ADF_DISABLE_UPDATE_CHECK=1
+
 adf=${1:-target/release/adf}
 if [[ ! -f $adf && -f $adf.exe ]]; then
   adf=$adf.exe

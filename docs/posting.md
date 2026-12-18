@@ -1,7 +1,8 @@
 # Posting to Jira and Confluence
 
-`adf` only converts: it never makes network requests and never reads credentials. This page shows
-how to send its output with `curl` (or acli) and how to read content back as Markdown.
+`adf` only converts: it never sends your content anywhere and never reads credentials (its only
+network access is the weekly [update check](cli-contract.md#update-check)). This page shows how to
+send its output with `curl` (or acli) and how to read content back as Markdown.
 
 The examples target **Jira Cloud** (REST API v3) and **Confluence Cloud** (REST API v2). Jira
 Data Center and Server do not use ADF.

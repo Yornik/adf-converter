@@ -31,10 +31,20 @@ unless you prefer not to be named.
 
 ## Scope
 
-`adf` is an offline converter. It makes no network requests, does not handle credentials, reads
-no configuration files (and no files other than its input, except the CSV files named by
+`adf` is a local converter. It does not handle credentials, reads no configuration files (and no
+files other than its input and the update check's cache file, except the CSV files named by
 `![alt](adf:csv/PATH)` under an explicit `--include-root`), and reads only the environment variables listed in
-[docs/cli-contract.md](docs/cli-contract.md). In scope is how it handles **untrusted input**,
+[docs/cli-contract.md](docs/cli-contract.md).
+
+Its one outbound request is the [update check](docs/cli-contract.md#update-check): at most once a
+week (once a day after a failure), it runs the external `curl` program for
+`https://raw.githubusercontent.com/Yornik/adf-converter/main/.release-please-manifest.json`
+(stdin closed, stderr discarded, 2-second limit). It sends nothing but that request (curl's usual
+headers, no input, file names, options or credentials), so GitHub learns your IP address and that
+you asked for the file. It reads only a `MAJOR.MINOR.PATCH` version from the answer, and never
+prints anything else from it. Turn it off with `--disable-update-check` or
+`ADF_DISABLE_UPDATE_CHECK=1`; it is off when `CI` is set. The cache is
+`update-check.json` in the `adf` directory of the user's cache directory. In scope is how it handles **untrusted input**,
 which is the normal case: AI agents and scripts generate the Markdown and ADF it reads.
 
 In scope:
@@ -49,6 +59,9 @@ In scope:
   `![alt](adf:csv/PATH)` without that flag, or leaking a path or file content into a message
   (the Markdown decides which files *under* the root are read; that is documented behaviour, see
   [Including a CSV file](docs/syntax.md#including-a-csv-file));
+- the update check sending more than the documented request, making it while turned off,
+  printing or acting on anything from the answer but the version, or writing anywhere but its
+  cache file;
 - problems in the release process: tampered or unverifiable release archives, checksums or
   attestations, and weaknesses in this repository's GitHub Actions workflows.
 

@@ -1,4 +1,4 @@
-Diagnostic codes (errors exit with the code shown; warnings exit 0):
+Diagnostic codes (errors exit with the code shown; warnings and info exit 0):
 
 E_INTERNAL                error 1   Internal error (a bug in adf); please report it with the input that caused it.
 E_USAGE                   error 2   Invalid command-line usage.
@@ -44,5 +44,6 @@ W_ATTR_DROPPED            warning   ADF attributes without a Markdown equivalent
 W_INPUT_SCHEMA            warning   The input ADF does not match the schema; it was converted anyway.
 W_CSV_TRUNCATED           warning   Data rows beyond --max-rows were left out of the table.
 W_CSV_MERGED_CELLS        warning   A table with merged cells was written as CSV by repeating the text of a merged cell in every cell it covers.
+I_UPDATE_AVAILABLE        info      A newer adf release is available; this notice goes to stderr only and never changes the exit code.
 
 Details: adf explain CODE, or https://github.com/Yornik/adf-converter/blob/main/docs/cli-contract.md

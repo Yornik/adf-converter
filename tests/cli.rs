@@ -22,11 +22,20 @@ fn bin() -> PathBuf {
     PathBuf::from(env!("CARGO_BIN_EXE_adf"))
 }
 
+/// The `adf` binary, with the update check off: tests never touch the network.
+fn adf_command() -> Command {
+    let mut command = Command::new(bin());
+    command.env("ADF_DISABLE_UPDATE_CHECK", "1");
+    command
+}
+
 fn cases(glob: &str) {
     trycmd::TestCases::new()
         .register_bin("adf", bin())
         // Neutralise the developer's environment; `auto` is JSON because stderr is a pipe.
         .env("ADF_ERROR_FORMAT", "auto")
+        // Tests never touch the network.
+        .env("ADF_DISABLE_UPDATE_CHECK", "1")
         .case(glob);
 }
 
@@ -52,7 +61,7 @@ fn cli_csv_cases() {
 
 /// Runs `adf` with `args`, `stdin` and a clean environment.
 fn adf(args: &[&str], stdin: &[u8], dir: Option<&Path>) -> Output {
-    let mut command = Command::new(bin());
+    let mut command = adf_command();
     command
         .args(args)
         .env_remove("ADF_ERROR_FORMAT")
@@ -224,7 +233,7 @@ fn output_to_special_files() {
 #[test]
 fn closed_stdout_exits_quietly() {
     // The ADF schema is larger than a pipe buffer, so adf is still writing when the pipe closes.
-    let mut child = Command::new(bin())
+    let mut child = adf_command()
         .args(["schema", "adf"])
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
@@ -310,7 +319,7 @@ fn markdown_fixtures_warn_from_the_self_check() {
 
 #[test]
 fn error_format_from_the_environment() {
-    let mut command = Command::new(bin());
+    let mut command = adf_command();
     let output = command
         .args(["convert", "--bogus"])
         .env("ADF_ERROR_FORMAT", "text")
@@ -323,7 +332,7 @@ fn error_format_from_the_environment() {
         "{stderr}"
     );
     // The flag wins over the environment.
-    let output = Command::new(bin())
+    let output = adf_command()
         .args(["--error-format", "json", "convert", "--bogus"])
         .env("ADF_ERROR_FORMAT", "text")
         .output()
@@ -333,7 +342,7 @@ fn error_format_from_the_environment() {
 
 /// Runs `adf` with `ADF_ERROR_FORMAT=value` on an empty document (one `W_EMPTY_DOCUMENT`).
 fn with_error_format_env(value: &str, args: &[&str]) -> Output {
-    let mut child = Command::new(bin())
+    let mut child = adf_command()
         .args(args)
         .env("ADF_ERROR_FORMAT", value)
         .env_remove("NO_COLOR")
@@ -425,7 +434,7 @@ fn validate_summary_line_is_sanitized() {
 #[test]
 fn no_color_is_plain_text() {
     // Colour is only used on a terminal; with a pipe the text is plain either way.
-    let output = Command::new(bin())
+    let output = adf_command()
         .args(["--error-format", "text", "explain", "nope"])
         .env("NO_COLOR", "1")
         .output()

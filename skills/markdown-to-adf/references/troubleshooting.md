@@ -2,7 +2,8 @@
 
 Every diagnostic has a stable `code`. Errors (`E_…`) stop the command with the exit code shown;
 warnings (`W_…`) describe something that was repaired or lost, and the command still succeeds
-(exit 0), unless `--strict` is set (exit 5). `adf explain <CODE>` prints the same information for
+(exit 0), unless `--strict` is set (exit 5). Info notices (`I_…`) are about `adf` itself, never
+change the exit code, and need no fix to the input ([Info](#info)). `adf explain <CODE>` prints the same information for
 the installed version, and `adf explain codes` lists all codes.
 
 Locations: Markdown and CSV input have `line` and `column` (1-based); ADF input has a JSON `pointer` such
@@ -88,6 +89,15 @@ listed problems and run again.
 |---|---|---|
 | `W_CSV_TRUNCATED` | `--from csv`: data rows beyond `--max-rows` were left out of the table ("Kept N of M data rows"; located at the first row left out). | Expected for a preview: attach the full file and say the table is a preview. Raise `--max-rows` otherwise. With `--strict` it fails (exit 5), so leave `--strict` off. |
 | `W_CSV_MERGED_CELLS` | `--to csv`: a table with merged cells was written by repeating the merged cell's text in every cell it covers (one warning per table). | Expected for such tables. Tell the user that those columns hold repeated values. |
+
+## Info
+
+Notices about `adf` itself (`I_…`, `"severity":"info"`), never about the document. They come on
+stderr after the command's output, never change the exit code, and `--strict` ignores them.
+
+| Code | Meaning | Fix |
+|---|---|---|
+| `I_UPDATE_AVAILABLE` | A newer `adf` release exists: `adf 0.8.0 is available (this is 0.7.1)`. The command itself worked normally. `adf` checks GitHub at most once a week (cached), and is silent when the check fails. | Finish the task, then tell the user that a newer `adf` is available and give the update command from the hint (`cargo install --git https://github.com/Yornik/adf-converter --locked adf-converter`, or the release zip). Never run the update yourself, not even when the user agrees: the user does it. To stop the check (it sends the user's IP address to GitHub weekly), the user can pass `--disable-update-check` or set `ADF_DISABLE_UPDATE_CHECK=1`; it is off when `CI` is set. |
 
 ## HTTP errors after posting
 

@@ -101,8 +101,8 @@ impl Reporter {
         }
     }
 
-    /// Prints diagnostics to stderr, one line each, as they are rendered (warnings are skipped
-    /// with `-q`). `file` is the input name (`-` for stdin) added to every location.
+    /// Prints diagnostics to stderr, one line each, as they are rendered (warnings and info are
+    /// skipped with `-q`). `file` is the input name (`-` for stdin) added to every location.
     pub fn emit(self, diagnostics: &[Diagnostic], file: Option<&str>) {
         output::stderr_lines(
             diagnostics
@@ -297,8 +297,10 @@ fn text_line(diagnostic: &Diagnostic, file: Option<&str>, color: bool) -> String
     let severity = match (diagnostic.severity(), color) {
         (Severity::Error, true) => "\u{1b}[1;31merror\u{1b}[0m",
         (Severity::Warning, true) => "\u{1b}[1;33mwarning\u{1b}[0m",
+        (Severity::Info, true) => "\u{1b}[1;36minfo\u{1b}[0m",
         (Severity::Error, false) => "error",
         (Severity::Warning, false) => "warning",
+        (Severity::Info, false) => "info",
     };
     let mut line = String::new();
     if !prefix.is_empty() {

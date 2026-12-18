@@ -1,4 +1,4 @@
-//! Diagnostics: the single source of truth for every error and warning this tool reports.
+//! Diagnostics: the single source of truth for every error, warning and notice this tool reports.
 //!
 //! Codes are part of the public contract (`docs/cli-contract.md`): they are stable, documented,
 //! and listed by `adf capabilities --json` and `adf explain codes`. Add new codes at the end
@@ -8,12 +8,15 @@ use std::fmt;
 
 use serde::Serialize;
 
-/// Error or warning. Errors stop the conversion; warnings describe a lossy or repaired construct.
+/// Error, warning or info. Errors stop the conversion; warnings describe a lossy or repaired
+/// construct; info diagnostics (`I_` codes) are notices about the tool itself, never about the
+/// document: they never change the exit code and `--strict` ignores them.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Severity {
     Error,
     Warning,
+    Info,
 }
 
 macro_rules! codes {
@@ -38,7 +41,7 @@ macro_rules! codes {
                 match self { $( Code::$variant => Severity::$severity, )* }
             }
 
-            /// Process exit code for errors; `0` for warnings.
+            /// Process exit code for errors; `0` for warnings and info.
             pub fn exit_code(self) -> u8 {
                 match self { $( Code::$variant => $exit, )* }
             }
@@ -105,6 +108,8 @@ codes! {
     // --- warnings: CSV ------------------------------------------------------------------------
     CsvTruncated      = "W_CSV_TRUNCATED",      Warning, 0, "Data rows beyond --max-rows were left out of the table.";
     CsvMergedCells    = "W_CSV_MERGED_CELLS",   Warning, 0, "A table with merged cells was written as CSV by repeating the text of a merged cell in every cell it covers.";
+    // --- info: notices about adf itself -------------------------------------------------------
+    UpdateAvailable   = "I_UPDATE_AVAILABLE",   Info, 0, "A newer adf release is available; this notice goes to stderr only and never changes the exit code.";
 }
 
 impl fmt::Display for Code {
@@ -224,6 +229,8 @@ fn omitted_message(code: Code, count: usize) -> String {
         (Severity::Error, _) => "errors were",
         (Severity::Warning, 1) => "warning was",
         (Severity::Warning, _) => "warnings were",
+        (Severity::Info, 1) => "notice was",
+        (Severity::Info, _) => "notices were",
     };
     format!("{count} more {code} {noun} not listed")
 }
@@ -499,15 +506,15 @@ mod tests {
         for &code in Code::ALL {
             assert!(seen.insert(code.as_str()), "duplicate {code}");
             assert_eq!(Code::parse(code.as_str()), Some(code));
-            let prefix = if code.severity() == Severity::Error {
-                "E_"
-            } else {
-                "W_"
+            let prefix = match code.severity() {
+                Severity::Error => "E_",
+                Severity::Warning => "W_",
+                Severity::Info => "I_",
             };
             assert!(code.as_str().starts_with(prefix), "{code}");
             assert_eq!(
                 code.exit_code() == 0,
-                code.severity() == Severity::Warning,
+                code.severity() != Severity::Error,
                 "{code}"
             );
         }

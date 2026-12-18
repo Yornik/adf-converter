@@ -96,8 +96,8 @@ lighten() {
 # wide (the width freeze sizes the window for; SF Mono is wider and would be clipped). The dark
 # window is freeze's default theme; the light one uses the `github` theme, which sets the white
 # background but no text colour (lighten sets them), and a thin border so it stands out on a white
-# page. The two variables adf reads are cleared, so the images do not depend on the caller's
-# environment.
+# page. The two variables adf reads are cleared and the update check is off, so the images do not
+# depend on the caller's environment (or on a newer release).
 # usage: shot NAME EXPECTED_TEXT FREEZE_ARGS...
 shot() {
   local name="$1" expected="$2"
@@ -119,7 +119,8 @@ shot() {
       # agent, CI, make); with stdin on /dev/null it runs the command from any shell. It also
       # kills an --execute command after 10 s by default, and the first run of a fresh build can
       # be slower.
-      env -u NO_COLOR -u ADF_ERROR_FORMAT PATH="$work/bin:$PATH" freeze "$@" \
+      env -u NO_COLOR -u ADF_ERROR_FORMAT ADF_DISABLE_UPDATE_CHECK=1 PATH="$work/bin:$PATH" \
+        freeze "$@" \
         --output "$svg" \
         --execute.timeout 30s \
         --window --padding 20 --margin 0 --border.radius 8 "${look[@]}" \

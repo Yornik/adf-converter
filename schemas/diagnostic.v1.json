@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/Yornik/adf-converter/main/schemas/diagnostic.v1.json",
   "title": "adf diagnostic, version 1",
-  "description": "One line of stderr with --error-format json (the default when stderr is not a terminal), and one entry of errors/warnings in `adf validate --json`. See docs/cli-contract.md#diagnostics.",
+  "description": "One line of stderr with --error-format json (the default when stderr is not a terminal), and one entry of errors/warnings in `adf validate --json`. Info notices (I_ codes) appear only on stderr. See docs/cli-contract.md#diagnostics.",
   "$ref": "#/$defs/diagnostic",
   "$defs": {
     "diagnostic": {
@@ -14,12 +14,12 @@
           "const": 1
         },
         "severity": {
-          "enum": ["error", "warning"]
+          "enum": ["error", "warning", "info"]
         },
         "code": {
-          "description": "A stable code from `adf explain codes`: E_* for errors, W_* for warnings.",
+          "description": "A stable code from `adf explain codes`: E_* for errors, W_* for warnings, I_* for info notices.",
           "type": "string",
-          "pattern": "^[EW]_[A-Z0-9_]+$"
+          "pattern": "^[EWI]_[A-Z0-9_]+$"
         },
         "message": {
           "description": "One human-readable sentence.",
@@ -37,10 +37,10 @@
         "docs": {
           "description": "Documentation of the code.",
           "type": "string",
-          "pattern": "^https://github\\.com/Yornik/adf-converter/blob/main/docs/cli-contract\\.md#[ew]_[a-z0-9_]+$"
+          "pattern": "^https://github\\.com/Yornik/adf-converter/blob/main/docs/cli-contract\\.md#[ewi]_[a-z0-9_]+$"
         },
         "exit_code": {
-          "description": "The process exit code of an error (errors only).",
+          "description": "The process exit code of an error (errors only; warnings and info never change the exit code).",
           "type": "integer",
           "minimum": 1,
           "maximum": 5
@@ -65,9 +65,25 @@
         "not": {
           "required": ["exit_code"]
         },
-        "properties": {
-          "code": {
-            "pattern": "^W_"
+        "if": {
+          "properties": {
+            "severity": {
+              "const": "warning"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "code": {
+              "pattern": "^W_"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "code": {
+              "pattern": "^I_"
+            }
           }
         }
       }

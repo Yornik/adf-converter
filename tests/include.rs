@@ -920,6 +920,7 @@ fn adf(args: &[&str], stdin: &[u8], dir: Option<&Path>) -> std::process::Output 
     let mut command = Command::new(env!("CARGO_BIN_EXE_adf"));
     command
         .args(args)
+        .env("ADF_DISABLE_UPDATE_CHECK", "1")
         .env_remove("ADF_ERROR_FORMAT")
         .env_remove("NO_COLOR")
         .stdin(Stdio::piped())

@@ -1,8 +1,8 @@
 ---
 name: markdown-to-adf
-description: Converts Markdown to Atlassian Document Format (ADF) JSON, and ADF back to Markdown, with the offline `adf` CLI, so Jira comments, Jira issue descriptions, rich-text custom fields and Confluence pages render with real headings, lists, tables, code blocks, panels, mentions and status lozenges, including tables built from CSV or TSV files and tables exported as CSV. Use when posting, editing or updating Jira or Confluence comments, descriptions or pages from Markdown through the REST API, curl or acli; when embedding screenshots, images or uploaded attachments, or tables from CSV/TSV/spreadsheet data, in a Jira comment, description or Confluence page; when reading a Jira issue, comment or Confluence page as Markdown, or a table in it as CSV; or when the user mentions ADF, Atlassian Document Format, or formatted Jira comments.
+description: Converts Markdown to Atlassian Document Format (ADF) JSON, and ADF back to Markdown, with the local `adf` CLI, so Jira comments, Jira issue descriptions, rich-text custom fields and Confluence pages render with real headings, lists, tables, code blocks, panels, mentions and status lozenges, including tables built from CSV or TSV files and tables exported as CSV. Use when posting, editing or updating Jira or Confluence comments, descriptions or pages from Markdown through the REST API, curl or acli; when embedding screenshots, images or uploaded attachments, or tables from CSV/TSV/spreadsheet data, in a Jira comment, description or Confluence page; when reading a Jira issue, comment or Confluence page as Markdown, or a table in it as CSV; or when the user mentions ADF, Atlassian Document Format, or formatted Jira comments.
 license: MIT
-compatibility: Requires the adf CLI (adf-converter 0.1.0 or later, https://github.com/Yornik/adf-converter) on PATH; native CSV and TSV (adf convert --from csv, --to csv) needs adf 0.3.0 or later; adf:attachment file links need 0.4.0 or later. adf works offline; posting needs curl (or acli), jq for some recipes, python3 for scripts/csv2md.py (optional; only the fallback for adf before 0.3.0), network access and Atlassian credentials in environment variables.
+compatibility: Requires the adf CLI (adf-converter 0.1.0 or later, https://github.com/Yornik/adf-converter) on PATH; native CSV and TSV (adf convert --from csv, --to csv) needs adf 0.3.0 or later; adf:attachment file links need 0.4.0 or later. adf converts locally, plus a weekly update check on GitHub; posting needs curl (or acli), jq for some recipes, python3 for scripts/csv2md.py (optional; only the fallback for adf before 0.3.0), network access and Atlassian credentials in environment variables.
 metadata:
   repository: https://github.com/Yornik/adf-converter
   min-cli-version: "0.1.0"
@@ -11,8 +11,8 @@ metadata:
 # Markdown ⇄ ADF for Jira and Confluence
 
 Jira Cloud (REST API v3) and Confluence Cloud store rich text as ADF JSON. Write Markdown, let
-`adf` turn it into valid ADF, and post that. `adf` never touches the network; you post its output
-with `curl` or acli.
+`adf` turn it into valid ADF, and post that. `adf` never sends your content anywhere; you post its
+output with `curl` or acli.
 
 ## Rules
 
@@ -27,6 +27,11 @@ with `curl` or acli.
   variable is set with `test -n "$JIRA_API_TOKEN"`, never by echoing it.
 - Post only where the user asked. Don't comment on many issues (JQL, loops) unless asked to.
 - Write Markdown to a file with a quoted heredoc (`<<'EOF'`), not as a shell-quoted string.
+- **`I_UPDATE_AVAILABLE` on stderr** (severity `info`) means a newer `adf` exists; the command
+  worked, so finish the task first. Then tell the user **once** (the notice repeats on every run
+  until `adf` is updated), and give the update command from its `hint`. **Never run the update
+  yourself**, not even when the user agrees: the user runs it. Don't turn the check off on your
+  own. See [Updates](#updates).
 - **Never pass `--include-root` on your own initiative**, and never to a home directory, a
   repository, `/`, or any directory with more than the data to include. It lets the Markdown choose
   which files `adf` reads and publishes. Use it only when the user asked to include a CSV file in
@@ -49,6 +54,28 @@ without the user's agreement.
 Use `adf capabilities --json` to see what this version supports, `adf examples <feature>` for a
 Markdown → ADF pair (the full `adf examples` output is long), and `adf explain <CODE>` for any
 diagnostic code.
+
+### Updates
+
+About once a week `adf` asks GitHub for the newest release number (one small HTTPS request that
+sends nothing else; GitHub sees the user's IP address). If a newer release exists, every run ends
+with this line on stderr, after the normal output:
+
+```json
+{"schema_version":1,"severity":"info","code":"I_UPDATE_AVAILABLE","message":"adf 0.9.0 is available (this is 0.8.0)","hint":"update with: cargo install … Agents: tell the user; the user updates adf, not the agent"}
+```
+
+- It is not an error: the exit code and stdout are unchanged, `--strict` ignores it, and `-q`
+  hides it. Don't retry the command because of it.
+- Tell the user once per session: the version they have, the version that is available, and the
+  command from the hint.
+- **Never run the update yourself**, not even when the user agrees: updating changes the software
+  that you run, so a human does it. Give the user the commands to run themselves: the `adf` install
+  command (see [references/posting.md](references/posting.md#updating-adf-and-this-skill)), then
+  `adf --version`, and the skill refresh in the same section, because new skill text can need the
+  new `adf`. Then go on with the version that is installed.
+- If the user wants no update checks, they can pass `--disable-update-check` or set
+  `ADF_DISABLE_UPDATE_CHECK=1`. Suggest it; don't set it on your own. It is off when `CI` is set.
 
 ## 2. Post Markdown to Jira or Confluence
 
@@ -249,3 +276,6 @@ When stderr is not a terminal, diagnostics are JSON lines (`--error-format json`
 ```json
 {"schema_version":1,"severity":"warning","code":"W_HEADING_DEMOTED","message":"…","location":{"file":"comment.md","line":4,"column":3}}
 ```
+
+`"severity"` is `error` (`E_…`), `warning` (`W_…`) or `info` (`I_…`). Info lines are about `adf`
+itself, never about your document, and never change the exit code (see [Updates](#updates)).

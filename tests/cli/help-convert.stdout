@@ -61,6 +61,8 @@ ADF → Markdown options:
 Global options:
       --error-format <FORMAT>  How diagnostics are printed on stderr [default: auto] [env:
                                ADF_ERROR_FORMAT] [possible values: auto, text, json]
-  -q, --quiet                  Do not print warnings (errors are always printed; exit codes are
-                               unchanged)
+  -q, --quiet                  Do not print warnings or notices (errors are always printed; exit
+                               codes are unchanged)
       --no-color               Never use colour (also: the NO_COLOR environment variable)
+      --disable-update-check   Do not check for a newer adf release (also:
+                               ADF_DISABLE_UPDATE_CHECK=1; off when CI is set)

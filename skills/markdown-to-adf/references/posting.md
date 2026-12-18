@@ -31,6 +31,24 @@ Without `gh`, download the zip and `SHA256SUMS` from
 <https://github.com/Yornik/adf-converter/releases/latest>. With Rust installed:
 `cargo install --git https://github.com/Yornik/adf-converter --locked adf-converter`.
 
+### Updating adf and this skill
+
+**The user updates; never run these commands yourself**, not even when the user agrees. Give them
+to the user to run. The same install commands put the newer version over the old one. `adf` tells
+you when an update is due: an `I_UPDATE_AVAILABLE` notice on stderr (see
+[troubleshooting.md](troubleshooting.md#info)). That weekly check asks GitHub for the newest version, so GitHub sees the user's IP address; `--disable-update-check` or
+`ADF_DISABLE_UPDATE_CHECK=1` turns it off.
+
+After `adf` is updated, the user updates this skill too, from the same repository:
+
+```sh
+tmp=$(mktemp -d) && git clone -q --depth 1 https://github.com/Yornik/adf-converter "$tmp" &&
+  rsync -a --delete "$tmp/skills/markdown-to-adf/" ~/.claude/skills/markdown-to-adf/
+```
+
+Change `~/.claude/skills/markdown-to-adf/` if the skill is installed elsewhere (the directory that
+holds this skill's `SKILL.md`).
+
 ## Credentials
 
 The recipes expect these environment variables. They are the user's; `adf` doesn't read them.
