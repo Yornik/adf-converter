@@ -233,7 +233,15 @@ fn write_cache(path: &Path, cache: &Cache) -> Option<()> {
 /// Runs `curl` for [`MANIFEST_URL`] and parses the answer. `None` on any failure.
 fn fetch_latest() -> Option<Version> {
     let mut child = Command::new("curl")
-        .args(["-fsS", "--max-time", "2", MANIFEST_URL])
+        .args([
+            "-q",
+            "--proto",
+            "=https",
+            "-fsS",
+            "--max-time",
+            "2",
+            MANIFEST_URL,
+        ])
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())

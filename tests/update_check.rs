@@ -186,7 +186,7 @@ fn a_newer_release_gives_one_notice_after_the_output() {
     // Exactly the documented request, nothing else.
     assert_eq!(
         sandbox.curl_log(),
-        format!("ARGS: -fsS --max-time 2 {MANIFEST_URL}\n")
+        format!("ARGS: -q --proto =https -fsS --max-time 2 {MANIFEST_URL}\n")
     );
     let cache = sandbox.cache();
     assert_eq!(cache["latest"], "999.0.0");

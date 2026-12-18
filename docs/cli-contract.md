@@ -455,8 +455,8 @@ compares the build's own version (`Cargo.toml`) with the newest release.
   directory, or if the file cannot be written, `adf` never makes the request.
 - **Request.** Only when `next_check` has passed (7 days after a successful check), `adf` runs the
   external `curl` program once:
-  `curl -fsS --max-time 2 https://raw.githubusercontent.com/Yornik/adf-converter/main/.release-please-manifest.json`
-  (stdin closed, stderr discarded). It sends nothing else: no input, no file names, no options,
+  `curl -q --proto =https -fsS --max-time 2 https://raw.githubusercontent.com/Yornik/adf-converter/main/.release-please-manifest.json`
+  (stdin closed, stderr discarded; `-q` makes curl ignore `~/.curlrc`, `--proto =https` refuses anything but HTTPS, and the usual proxy variables such as `HTTPS_PROXY` still apply). It sends nothing else: no input, no file names, no options,
   not the version of `adf`; only curl's usual request headers. GitHub sees the request and your IP
   address, about once a week. The
   answer must be a JSON object whose `"."` key is a version `MAJOR.MINOR.PATCH` (optionally with a
