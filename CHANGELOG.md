@@ -1,5 +1,37 @@
 # Changelog
 
+## [0.8.0](https://github.com/Yornik/adf-converter/compare/v0.7.0...v0.8.0) (2026-12-21)
+
+
+### ⚠ BREAKING CHANGES
+
+* check weekly for a newer release (opt out with --disable-update-check) ([#65](https://github.com/Yornik/adf-converter/issues/65))
+
+### Features
+
+* check weekly for a newer release (opt out with --disable-update-check) ([#65](https://github.com/Yornik/adf-converter/issues/65)) ([abf8d01](https://github.com/Yornik/adf-converter/commit/abf8d0180b7e3d3c099b0675053392b4a8f7f1ba))
+
+
+### Bug Fixes
+
+* **skill:** let jira.sh pass options to adf and document --softbreak ([#60](https://github.com/Yornik/adf-converter/issues/60)) ([4a9b663](https://github.com/Yornik/adf-converter/commit/4a9b663478db6d7ed1fda7dcf19164fe12f4bffd))
+
+
+### Dependencies
+
+* update rust crate jsonschema to v0.61.2 ([#45](https://github.com/Yornik/adf-converter/issues/45)) ([31b30e8](https://github.com/Yornik/adf-converter/commit/31b30e8f1c3321e61213a5f6a669732584230ce7))
+* update rust crate jsonschema to v0.65.0 ([#53](https://github.com/Yornik/adf-converter/issues/53)) ([e2bd3e5](https://github.com/Yornik/adf-converter/commit/e2bd3e5cc45479dead0f2e89b0f9f36eeac8bf8c))
+* update rust crate jsonschema to v0.66.1 ([#68](https://github.com/Yornik/adf-converter/issues/68)) ([e4376f4](https://github.com/Yornik/adf-converter/commit/e4376f4b7e3cb4c06b9d698daf7a7ee68cad9693))
+* update rust crate linkify to 0.12 ([#61](https://github.com/Yornik/adf-converter/issues/61)) ([49e5d7a](https://github.com/Yornik/adf-converter/commit/49e5d7a5d9cd75ea570fb31f2441dc6331fa06c8))
+* update rust crates (non-breaking) ([#58](https://github.com/Yornik/adf-converter/issues/58)) ([5b35e10](https://github.com/Yornik/adf-converter/commit/5b35e10dc3fbb8c3bb98975ecd27349d1e456176))
+* update rust crates (non-breaking) to v4.6.9 ([#51](https://github.com/Yornik/adf-converter/issues/51)) ([30455b4](https://github.com/Yornik/adf-converter/commit/30455b4f0152f9d1f7eed3b990ed8d06585ddaba))
+
+
+### Documentation
+
+* recommend installing from source and add an update procedure ([#64](https://github.com/Yornik/adf-converter/issues/64)) ([7714b2a](https://github.com/Yornik/adf-converter/commit/7714b2adf87ae6914d9fd11f3a2c3c5bdadcd8b6))
+* refresh THIRD_PARTY_NOTICES.md and the AGENTS.md stack line ([#71](https://github.com/Yornik/adf-converter/issues/71)) ([2f33a67](https://github.com/Yornik/adf-converter/commit/2f33a67be24e563d4f54172dac6aa6fb8fa1ead3))
+
 ## [0.7.0](https://github.com/Yornik/adf-converter/compare/v0.6.0...v0.7.0) (2026-11-09)
 
 
