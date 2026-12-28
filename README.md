@@ -52,7 +52,7 @@ This is the easiest way: one command installs `adf`, and the same command update
 zip to unpack, no `PATH` to set up, and no macOS quarantine or Windows SmartScreen warning,
 because the binary is built on your machine.
 
-With Rust 1.100 or later ([rustup](https://rustup.rs/) installs it):
+With Rust 1.101 or later ([rustup](https://rustup.rs/) installs it):
 
 ```sh
 cargo install --git https://github.com/Yornik/adf-converter --locked adf-converter
